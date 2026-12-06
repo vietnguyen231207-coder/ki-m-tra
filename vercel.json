@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.csv",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "schema_mapping.json",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "DATA_DICTIONARY.md",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "docs/*.docx",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "docs/*.pptx",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}
